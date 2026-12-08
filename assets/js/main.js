@@ -96,10 +96,24 @@
   var status = document.getElementById('formStatus');
   var FIRM_EMAIL = 'mafrickadvocates@gmail.com';
   var FIRM_WA = '254720178970';
-  var MAX = { name: 120, email: 160, phone: 40, message: 3000 };
+  var MAX = { name: 120, email: 160, phone: 40, area: 60, message: 3000 };
 
-  function clean(v, max) {
-    return String(v || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, max);
+  function clean(v) {
+    return String(v || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim();
+  }
+
+  // Open in a new tab without handing the opener to the destination.
+  // window.open(..., 'noopener') returns null even on success, so a returned
+  // check would wrongly navigate the current page away from the site.
+  function openExternal(url) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }
 
   // Pre-select the "Training Centre" area from training CTAs
@@ -120,12 +134,30 @@
       e.preventDefault();
       status.classList.remove('is-success', 'is-error');
 
-      var name = clean(form.elements['name'].value, MAX.name);
-      var email = clean(form.elements['email'].value, MAX.email);
-      var phone = clean(form.elements['phone'].value, MAX.phone);
-      var area = clean(form.elements['area'].value, 60);
-      var msg = String(form.elements['message'].value || '').trim().slice(0, MAX.message);
+      var name = clean(form.elements['name'].value);
+      var email = clean(form.elements['email'].value);
+      var phone = clean(form.elements['phone'].value);
+      var area = clean(form.elements['area'].value);
+      var msg = clean(form.elements['message'].value);
       var consent = form.elements['consent'].checked;
+
+      // Never cut a message short silently: the markup caps typing and paste,
+      // and anything that still arrives over the cap is refused, not trimmed.
+      var over = [];
+      if (name.length > MAX.name) over.push('name');
+      if (email.length > MAX.email) over.push('email');
+      if (phone.length > MAX.phone) over.push('phone');
+      if (area.length > MAX.area) over.push('subject');
+      if (msg.length > MAX.message) over.push('message');
+
+      if (over.length) {
+        status.textContent = 'Please shorten the ' + over.join(' and ') +
+          ' — limits are ' + MAX.name + ' characters for your name, ' +
+          MAX.email + ' for email, ' + MAX.phone + ' for phone and ' +
+          MAX.message + ' for your message.';
+        status.classList.add('is-error');
+        return;
+      }
 
       var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -157,8 +189,7 @@
       if (channel === 'email') {
         window.location.href = url;
       } else {
-        var w = window.open(url, '_blank', 'noopener,noreferrer');
-        if (!w) window.location.href = url;
+        openExternal(url);
       }
       status.textContent = channel === 'email'
         ? 'Your email app should now open with your message. Please press send there.'

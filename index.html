@@ -74,6 +74,7 @@
   --navy-50:     #f3f5fb;
   --gold:        #c9a227;
   --gold-600:    #b08f1c;
+  --gold-700:    #7a6410;
   --gold-100:    #f6ebc4;
   --white:       #ffffff;
   --cream:       #fbfaf6;
@@ -125,7 +126,7 @@ body {
 
 img, svg { display: block; max-width: 100%; }
 a { color: var(--navy); text-decoration: none; }
-a:hover { color: var(--gold-600); }
+a:hover { color: var(--gold-700); }
 
 ::selection { background: var(--gold); color: var(--navy-900); }
 
@@ -145,7 +146,7 @@ section { padding: clamp(4rem, 8vw, 6.5rem) 0; }
   display: inline-flex; align-items: center; gap: .6rem;
   font-family: var(--font-body);
   font-size: .8rem; font-weight: 600; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--gold-600);
+  text-transform: uppercase; color: var(--gold-700);
 }
 .eyebrow::before {
   content: ""; width: 28px; height: 1.5px; background: var(--gold);
@@ -399,7 +400,7 @@ p  { margin: 0 0 1rem; color: var(--ink); }
 .pillar p { font-size: .95rem; color: var(--ink-muted); margin: 0; }
 .pillar .num {
   font-family: var(--font-display); font-weight: 600;
-  color: var(--gold-600); font-size: .9rem; letter-spacing: .14em;
+  color: var(--gold-700); font-size: .9rem; letter-spacing: .14em;
   display: block; margin-bottom: .35rem;
 }
 
@@ -537,7 +538,7 @@ p  { margin: 0 0 1rem; color: var(--ink); }
 .team-role {
   font-family: var(--font-body); font-size: .82rem;
   letter-spacing: .14em; text-transform: uppercase;
-  color: var(--gold-600); font-weight: 600; margin: 0 0 .6rem;
+  color: var(--gold-700); font-weight: 600; margin: 0 0 .6rem;
 }
 .team-bio { font-size: .92rem; color: var(--ink-muted); margin: 0; }
 .team-note {
@@ -998,7 +999,7 @@ p  { margin: 0 0 1rem; color: var(--ink); }
 .tier.case { margin-left: clamp(0rem, 6vw, 5rem); }
 .tier-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-bottom: 1rem; }
 .tier-head h3 { margin: 0; }
-.tier-level { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-600); display: block; margin-bottom: .3rem; }
+.tier-level { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-700); display: block; margin-bottom: .3rem; }
 .tier.umbrella .tier-level { color: var(--gold); }
 .offer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .9rem; margin-top: 1.25rem; }
 .offer { border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem 1.1rem 1rem; background: var(--navy-50); }
@@ -1021,8 +1022,8 @@ p  { margin: 0 0 1rem; color: var(--ink); }
 .consent { display: flex; gap: .6rem; align-items: flex-start; font-size: .88rem; color: var(--ink-muted); margin-top: 1rem; }
 .consent input { margin-top: .25rem; width: auto; }
 .form-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
-.btn-wa { background: #1f8f4e; color: #fff; border-color: #1f8f4e; }
-.btn-wa:hover { background: #18733e; color: #fff; }
+.btn-wa { background: #1a7f45; color: #fff; border-color: #1a7f45; }
+.btn-wa:hover { background: #15683a; color: #fff; }
 @media (max-width: 700px) { .tier.advocacy, .tier.case { margin-left: 0; } }
 </style>
 </head>
@@ -1769,15 +1770,15 @@ p  { margin: 0 0 1rem; color: var(--ink); }
           <div class="form-grid">
             <div class="field">
               <label for="f-name">Full Name *</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required />
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required />
             </div>
             <div class="field">
               <label for="f-email">Email *</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required />
+              <input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required />
             </div>
             <div class="field">
               <label for="f-phone">Phone</label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+254 …" />
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+254 …" />
             </div>
             <div class="field">
               <label for="f-area">Practice Area *</label>
@@ -1794,7 +1795,7 @@ p  { margin: 0 0 1rem; color: var(--ink); }
             </div>
             <div class="field full">
               <label for="f-message">How can we help? *</label>
-              <textarea id="f-message" name="message" rows="5" required placeholder="Please describe your matter briefly. Avoid sharing confidential details until we confirm engagement."></textarea>
+              <textarea id="f-message" name="message" rows="5" maxlength="3000" required placeholder="Please describe your matter briefly. Avoid sharing confidential details until we confirm engagement."></textarea>
               <span class="hint">We treat every enquiry as confidential. Submitting this form does not, by itself, create an advocate–client relationship.</span>
             </div>
           </div>
