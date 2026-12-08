@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mafrick-munene-advocates.com/sitemap.xml
